@@ -1,65 +1,90 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, Smartphone, Store, ShieldCheck } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-8 text-white">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">
+          MOM Rewards System
+        </h1>
+        <p className="text-slate-400 max-w-md mx-auto">
+          choose a portal to launch the simulation
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-8 w-full max-w-5xl">
+        {/* MW App Card */}
+        <Link
+          href="/mw"
+          className="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700 p-8 rounded-2xl transition-all hover:scale-105 hover:shadow-xl hover:shadow-blue-500/10"
+        >
+          <div className="bg-blue-500/10 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+            <Smartphone className="w-8 h-8 text-blue-400" />
+          </div>
+          <h2 className="text-2xl font-semibold mb-2 text-blue-100">MW App</h2>
+          <p className="text-slate-400 mb-6">
+            Mobile view for Migrant Workers to scan, earn points, and redeem vouchers.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="flex items-center text-blue-400 font-medium">
+            Launch Simulation <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </Link>
+
+        {/* Merchant Portal Card */}
+        <Link
+          href="/merchant"
+          className="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700 p-8 rounded-2xl transition-all hover:scale-105 hover:shadow-xl hover:shadow-teal-500/10"
+        >
+          <div className="bg-teal-500/10 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-teal-500/20 transition-colors">
+            <Store className="w-8 h-8 text-teal-400" />
+          </div>
+          <h2 className="text-2xl font-semibold mb-2 text-teal-100">Merchant Portal</h2>
+          <p className="text-slate-400 mb-6">
+            Desktop view for merchants to scan QR codes and verify redemptions.
+          </p>
+          <div className="flex items-center text-teal-400 font-medium">
+            Access Portal <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </Link>
+
+        {/* Admin Dashboard Card */}
+        <Link
+          href="/admin"
+          className="group relative bg-slate-800/50 hover:bg-slate-800 border border-slate-700 p-8 rounded-2xl transition-all hover:scale-105 hover:shadow-xl hover:shadow-purple-500/10"
+        >
+          <div className="bg-purple-500/10 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors">
+            <ShieldCheck className="w-8 h-8 text-purple-400" />
+          </div>
+          <h2 className="text-2xl font-semibold mb-2 text-purple-100">MOM / DASL Admin</h2>
+          <p className="text-slate-400 mb-6">
+            Master portal for MOM staff and DASL admins to track reconciliations.
+          </p>
+          <div className="flex items-center text-purple-400 font-medium">
+            View Dashboard <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </Link>
+      </div>
+
+      <div className="mt-16 flex flex-col items-center gap-4">
+        <p className="text-slate-500 text-sm">
+          Use a mobile viewport for the best experience with the MW App.
+        </p>
+
+        <button
+          onClick={() => {
+            if (confirm("Reset all demo data? This will clear local storage and reload the new user list.")) {
+              localStorage.removeItem('mom_demo_data');
+              window.location.reload();
+            }
+          }}
+          className="text-xs text-slate-600 hover:text-red-400 transition-colors border border-slate-800 hover:border-red-900 px-3 py-1 rounded-full"
+        >
+          Reset Demo Data
+        </button>
+      </div>
+    </main>
   );
 }
